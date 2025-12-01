@@ -1,5 +1,5 @@
 # main.py
-from app.app import HandDrawApp
+from drawing.app import HandDrawApp
 
 
 def main() -> None:

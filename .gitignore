@@ -1,5 +1,7 @@
 # Model weights
 models/gesture_recognizer.task
+models/quickdraw-mobilevit-small/
+models/beit-sketch-classifier/
 models/*.onnx
 models/*.task
 

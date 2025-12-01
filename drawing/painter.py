@@ -1,4 +1,3 @@
-# app/painter.py
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -32,13 +31,11 @@ class Painter:
         )
 
     def apply_command(self, command: ToolCommand, frame_bgr: np.ndarray) -> np.ndarray:
-        # если сейчас не режим рисования — разрываем линию
         if command.type is not CommandType.DRAW:
             self._state.last_point = None
 
         if command.type == CommandType.CLEAR_CANVAS:
-            self._state.canvas[:] = 0
-            self._state.last_point = None
+            self.clear_canvas()
 
         elif command.type == CommandType.NEXT_COLOR:
             colors_count = len(self._config.brush.colors)
@@ -55,13 +52,21 @@ class Painter:
         if command.type == CommandType.DRAW:
             self._draw_stroke(command)
 
-        # Никакой альфы: копируем кисть поверх кадра по маске
         blended = frame_bgr.copy()
         mask = self._state.canvas.any(axis=2)
         blended[mask] = self._state.canvas[mask]
 
         self._draw_ui(blended)
         return blended
+
+    def get_canvas(self) -> np.ndarray:
+        """Return a copy of the current drawing canvas without camera image."""
+        return self._state.canvas.copy()
+
+    def clear_canvas(self) -> None:
+        """Clear the drawing canvas and reset stroke continuity."""
+        self._state.canvas[:] = 0
+        self._state.last_point = None
 
     def _draw_stroke(self, command: ToolCommand) -> None:
         if command.point is None or command.brush_thickness is None:

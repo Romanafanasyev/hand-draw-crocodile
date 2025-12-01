@@ -1,4 +1,4 @@
-# app/app.py
+# drawing/drawing.py
 from __future__ import annotations
 
 import cv2
